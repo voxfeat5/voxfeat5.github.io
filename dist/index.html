@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="VoxFeat-5 is a synthetic dataset for five-class 3D surface feature learning with analytic supervision.">
+  <meta name="theme-color" content="#102840">
+  <title>VoxFeat-5 — Dataset Card</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="nav-shell">
+      <a class="brand" href="#top" aria-label="VoxFeat-5 home">
+        <span class="brand-mark" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i>
+        </span>
+        <span>VoxFeat-5</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#overview">Overview</a>
+        <a href="#taxonomy">Taxonomy</a>
+        <a href="#generation">Generation</a>
+        <a href="#contents">Contents</a>
+        <a href="#format">Format</a>
+      </nav>
+      <button class="print-button" type="button" data-print>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-3M7 14h10v7H7z"/></svg>
+        Print / save PDF
+      </button>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="hero section-shell" aria-labelledby="hero-title">
+      <div class="hero-copy" data-reveal>
+        <div class="eyebrow-row">
+          <span class="eyebrow">Dataset card · release candidate v1</span>
+          <span class="status"><i></i> Private supplement draft</span>
+        </div>
+        <h1 id="hero-title">Analytic supervision for <em>five-class</em> 3D surface feature learning.</h1>
+        <p class="lede">VoxFeat-5 is a synthetic benchmark built to study local surface semantics at voxel scale. It separates smooth regions, exterior creases, internal seams, one-dimensional medial structures, and open boundaries under one consistent labeling system.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#overview">Read the dataset card</a>
+          <button class="button secondary" type="button" data-print>Export as PDF</button>
+        </div>
+      </div>
+
+      <div class="hero-figure" data-reveal aria-label="Schematic voxel neighborhood with red geometric features">
+        <svg viewBox="0 0 680 540" role="img" aria-labelledby="hero-figure-title">
+          <title id="hero-figure-title">Voxelized surface with highlighted feature curves</title>
+          <defs>
+            <linearGradient id="planeA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dce8ef"/><stop offset="1" stop-color="#9db7c8"/></linearGradient>
+            <linearGradient id="planeB" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2f6f7"/><stop offset="1" stop-color="#c4d4de"/></linearGradient>
+            <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="20" stdDeviation="18" flood-color="#091b2d" flood-opacity=".18"/></filter>
+          </defs>
+          <g filter="url(#shadow)">
+            <path d="M104 354 334 153 610 287 379 492Z" fill="url(#planeA)" stroke="#244b68" stroke-width="2"/>
+            <path d="M334 153 379 492 610 287 558 95Z" fill="url(#planeB)" stroke="#244b68" stroke-width="2"/>
+          </g>
+          <g fill="none" stroke="#41667f" stroke-width="1" opacity=".34">
+            <path d="M151 313 427 447M197 273 473 407M243 233 519 367M289 193 565 327"/>
+            <path d="M150 395 380 194M196 418 426 217M242 441 472 240M288 464 518 263"/>
+            <path d="M370 174 416 446M406 152 452 424M442 130 488 402M478 108 524 380M514 99 560 358"/>
+            <path d="M345 221 573 356M356 289 584 424M367 357 547 464"/>
+          </g>
+          <path d="M334 153C347 231 358 315 379 492" fill="none" stroke="#d8483e" stroke-width="10" stroke-linecap="round"/>
+          <g fill="#d8483e" stroke="#fff" stroke-width="3">
+            <circle cx="338" cy="181" r="9"/><circle cx="349" cy="244" r="9"/><circle cx="359" cy="309" r="9"/><circle cx="368" cy="378" r="9"/><circle cx="377" cy="463" r="9"/>
+          </g>
+          <g fill="#f9fbfc" stroke="#244b68" stroke-width="2" opacity=".95">
+            <circle cx="226" cy="331" r="7"/><circle cx="281" cy="369" r="7"/><circle cx="447" cy="298" r="7"/><circle cx="500" cy="232" r="7"/><circle cx="485" cy="364" r="7"/>
+          </g>
+          <g class="hero-callout">
+            <path d="M382 283 510 191" stroke="#102840" stroke-width="2"/>
+            <rect x="480" y="130" width="150" height="61" rx="8" fill="#fff" stroke="#cad6dc"/>
+            <text x="499" y="155">analytic feature</text><text x="499" y="176">supervision</text>
+          </g>
+        </svg>
+        <div class="figure-caption"><span class="red-dot"></span> Feature-aware points are shown in red throughout this document.</div>
+      </div>
+
+      <dl class="metric-strip" data-reveal>
+        <div><dt>8,640</dt><dd>point-cloud samples</dd></div>
+        <div><dt>2,880</dt><dd>unique geometries</dd></div>
+        <div><dt>5</dt><dd>semantic classes</dd></div>
+        <div><dt>128³</dt><dd>voxel resolution</dd></div>
+        <div><dt>153.9 GB</dt><dd>release size</dd></div>
+      </dl>
+    </section>
+
+    <section class="section section-shell" id="overview">
+      <div class="section-heading" data-reveal>
+        <p class="kicker">01 · Motivation</p>
+        <h2>A dataset built around the geometry that reconstruction systems tend to miss.</h2>
+        <p>Uniform surface labels collapse distinct geometric events into a single “feature” class. VoxFeat-5 keeps those events separate so that a model can learn not only <em>whether</em> a voxel is special, but <em>what role</em> it plays in the underlying shape.</p>
+      </div>
+
+      <div class="principle-grid">
+        <article class="principle" data-reveal><span>01</span><h3>Analytic ground truth</h3><p>Scenes are generated from known geometric constructions, making feature curves and special points available without manual annotation.</p></article>
+        <article class="principle" data-reveal><span>02</span><h3>Controlled variation</h3><p>Each geometry is sampled at three point densities while split membership remains fixed, separating density variation from geometry variation.</p></article>
+        <article class="principle" data-reveal><span>03</span><h3>Training-aligned exports</h3><p>Raw NPZ samples remain untouched; PLY previews reproduce the feature-priority merge used before training augmentation.</p></article>
+      </div>
+
+      <aside class="scope-note" data-reveal>
+        <strong>Scope.</strong>
+        <p>VoxFeat-5 is designed for controlled evaluation of local 3D feature classification. It is synthetic by construction and is not presented as a replacement for real-world scan benchmarks.</p>
+      </aside>
+    </section>
+
+    <section class="section taxonomy-section" id="taxonomy">
+      <div class="section-shell">
+        <div class="section-heading compact" data-reveal>
+          <p class="kicker">02 · Label taxonomy</p>
+          <h2>Five labels, five distinct geometric roles.</h2>
+          <p>The class names are shared by dataset manifests, training configurations, and evaluation logs.</p>
+        </div>
+
+        <div class="taxonomy-grid">
+          <article class="class-card" data-class="0" data-reveal>
+            <div class="class-visual">
+              <svg viewBox="0 0 260 150" aria-hidden="true"><path d="M26 101C77 47 170 42 235 91" fill="none" stroke="#9fb5c4" stroke-width="42"/><path d="M26 101C77 47 170 42 235 91" fill="none" stroke="#315a74" stroke-width="2"/><g fill="#fff" stroke="#315a74"><circle cx="59" cy="78" r="5"/><circle cx="104" cy="62" r="5"/><circle cx="154" cy="61" r="5"/><circle cx="204" cy="79" r="5"/></g></svg>
+            </div>
+            <div class="class-meta"><span class="class-index">00</span><span class="class-id">non_feature</span></div>
+            <h3>Smooth surface</h3><p>Regular surface neighborhoods without a designated curve, seam, or boundary event.</p>
+          </article>
+
+          <article class="class-card" data-class="1" data-reveal>
+            <div class="class-visual">
+              <svg viewBox="0 0 260 150" aria-hidden="true"><path d="M24 112 130 47 236 112" fill="none" stroke="#abc0cc" stroke-width="42" stroke-linejoin="round"/><path d="M24 112 130 47 236 112" fill="none" stroke="#315a74" stroke-width="2"/><path d="M130 42V100" stroke="#d8483e" stroke-width="8" stroke-linecap="round"/><g fill="#d8483e"><circle cx="130" cy="51" r="7"/><circle cx="130" cy="74" r="7"/><circle cx="130" cy="97" r="7"/></g></svg>
+            </div>
+            <div class="class-meta"><span class="class-index">01</span><span class="class-id">external</span></div>
+            <h3>Exterior crease</h3><p>A sharp, externally visible ridge where two surface sheets meet along a feature curve.</p>
+          </article>
+
+          <article class="class-card" data-class="2" data-reveal>
+            <div class="class-visual">
+              <svg viewBox="0 0 260 150" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M28 75H232" stroke="#a8becb" stroke-width="34"/><path d="M130 18V132" stroke="#c9d6dd" stroke-width="34"/><path d="M42 126 218 24" stroke="#e2eaee" stroke-width="32"/><path d="M130 35V116" stroke="#d8483e" stroke-width="8"/></g><circle cx="130" cy="75" r="9" fill="#d8483e" stroke="#fff" stroke-width="3"/></svg>
+            </div>
+            <div class="class-meta"><span class="class-index">02</span><span class="class-id">internal</span></div>
+            <h3>Internal seam</h3><p>A shared curve or junction arising where multiple surface sheets meet inside a composite scene.</p>
+          </article>
+
+          <article class="class-card" data-class="3" data-reveal>
+            <div class="class-visual">
+              <svg viewBox="0 0 260 150" aria-hidden="true"><path d="M37 111C76 35 178 33 225 105" fill="none" stroke="#dce6eb" stroke-width="40"/><path d="M37 111C76 35 178 33 225 105" fill="none" stroke="#d8483e" stroke-width="8" stroke-linecap="round"/><g fill="#d8483e"><circle cx="52" cy="88" r="7"/><circle cx="92" cy="56" r="7"/><circle cx="140" cy="48" r="7"/><circle cx="188" cy="67" r="7"/><circle cx="219" cy="96" r="7"/></g></svg>
+            </div>
+            <div class="class-meta"><span class="class-index">03</span><span class="class-id">line</span></div>
+            <h3>Line medial structure</h3><p>A one-dimensional medial locus embedded in a volumetric or tubular analytic geometry.</p>
+          </article>
+
+          <article class="class-card" data-class="4" data-reveal>
+            <div class="class-visual">
+              <svg viewBox="0 0 260 150" aria-hidden="true"><path d="M43 115V37H218V115Z" fill="#c6d5dd" stroke="#315a74" stroke-width="2"/><path d="M43 37H218" stroke="#d8483e" stroke-width="8" stroke-linecap="round"/><g fill="#d8483e"><circle cx="49" cy="37" r="7"/><circle cx="90" cy="37" r="7"/><circle cx="132" cy="37" r="7"/><circle cx="174" cy="37" r="7"/><circle cx="212" cy="37" r="7"/></g></svg>
+            </div>
+            <div class="class-meta"><span class="class-index">04</span><span class="class-id">boundary</span></div>
+            <h3>Open boundary</h3><p>The exposed edge of an open sheet or a designated boundary segment of an analytic construction.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-shell" id="generation">
+      <div class="section-heading" data-reveal>
+        <p class="kicker">03 · Generation pipeline</p>
+        <h2>From analytic scene to training-aligned voxel sample.</h2>
+        <p>The pipeline preserves an explicit connection between the generating geometry, exported supervision, and the representation consumed by the network.</p>
+      </div>
+
+      <ol class="pipeline" aria-label="Dataset generation pipeline">
+        <li data-reveal><span class="pipeline-number">1</span><div class="pipeline-icon">ƒ</div><h3>Construct geometry</h3><p>Sample parameters for analytic surfaces, junctions, and medial structures.</p></li>
+        <li data-reveal><span class="pipeline-number">2</span><div class="pipeline-icon">⋮</div><h3>Sample points</h3><p>Generate surface observations at 0.5×, 1×, and 2× nominal densities.</p></li>
+        <li data-reveal><span class="pipeline-number">3</span><div class="pipeline-icon red">⌁</div><h3>Attach supervision</h3><p>Compute exact feature curves, special points, roles, and class labels.</p></li>
+        <li data-reveal><span class="pipeline-number">4</span><div class="pipeline-icon">▦</div><h3>Voxelize</h3><p>Map observations to a 128³ grid using the shared scene coordinate system.</p></li>
+        <li data-reveal><span class="pipeline-number">5</span><div class="pipeline-icon">↥</div><h3>Export</h3><p>Write NPZ training data plus colored OBJ and PLY inspection views.</p></li>
+      </ol>
+
+      <div class="method-note" data-reveal>
+        <div>
+          <p class="mini-label">Feature-priority merge</p>
+          <h3>Supervision is inserted before training augmentation.</h3>
+        </div>
+        <p>The original <code>points</code> array in each NPZ remains unchanged. During loading, curve and special points are merged with raw samples before translation augmentation. The PLY export applies the same unaugmented merge, so its red points are a visual audit of the model input rather than a replacement for raw data.</p>
+      </div>
+    </section>
+
+    <section class="section data-section" id="contents">
+      <div class="section-shell">
+        <div class="section-heading compact inverse" data-reveal>
+          <p class="kicker">04 · Dataset contents</p>
+          <h2>Fixed geometry splits, repeated across three densities.</h2>
+          <p>Geometry identities are disjoint across train, validation, and test. Density variants of one geometry stay within the same split.</p>
+        </div>
+
+        <div class="split-layout">
+          <div class="split-chart" data-reveal>
+            <div class="chart-title"><span>Split composition</span><small>unique geometries → samples</small></div>
+            <div class="split-row train"><span class="split-name">Train</span><div class="bar"><i style="width:83.333%"></i></div><strong>2,400 → 7,200</strong></div>
+            <div class="split-row val"><span class="split-name">Validation</span><div class="bar"><i style="width:8.333%"></i></div><strong>240 → 720</strong></div>
+            <div class="split-row test"><span class="split-name">Test</span><div class="bar"><i style="width:8.333%"></i></div><strong>240 → 720</strong></div>
+            <div class="density-key"><span><i></i> 0.5× sparse</span><span><i></i> 1× nominal</span><span><i></i> 2× dense</span></div>
+          </div>
+
+          <dl class="fact-grid" data-reveal>
+            <div><dt>10</dt><dd>top-level geometry families</dd></div>
+            <div><dt>3</dt><dd>density variants per geometry</dd></div>
+            <div><dt>64</dt><dd>mesh preview resolution</dd></div>
+            <div><dt>4</dt><dd>documented artifact types</dd></div>
+          </dl>
+        </div>
+
+        <div class="family-table-wrap" data-reveal>
+          <table class="family-table">
+            <caption>Geometry-family allocation by split <span>(unique geometries; multiply by three for point-cloud samples)</span></caption>
+            <thead><tr><th scope="col">Family</th><th scope="col">Train</th><th scope="col">Val.</th><th scope="col">Test</th><th scope="col">Primary purpose</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">smooth</th><td>300</td><td>30</td><td>30</td><td>regular local neighborhoods</td></tr>
+              <tr><th scope="row">crease</th><td>100</td><td>10</td><td>10</td><td>exterior feature curves</td></tr>
+              <tr><th scope="row">cusps</th><td>300</td><td>30</td><td>30</td><td>high-curvature singular behavior</td></tr>
+              <tr><th scope="row">saddle</th><td>100</td><td>10</td><td>10</td><td>mixed-curvature neighborhoods</td></tr>
+              <tr><th scope="row">corner</th><td>100</td><td>10</td><td>10</td><td>intersections of feature curves</td></tr>
+              <tr><th scope="row">cylinder</th><td>100</td><td>10</td><td>10</td><td>curved surfaces and boundaries</td></tr>
+              <tr><th scope="row">cone</th><td>100</td><td>10</td><td>10</td><td>apex and generatrix variation</td></tr>
+              <tr><th scope="row">cuboid</th><td>100</td><td>10</td><td>10</td><td>piecewise-planar sharp geometry</td></tr>
+              <tr><th scope="row">internal</th><td>600</td><td>60</td><td>60</td><td>multi-sheet seams and junctions</td></tr>
+              <tr><th scope="row">line</th><td>600</td><td>60</td><td>60</td><td>analytic 1D medial structures</td></tr>
+              <tr class="total"><th scope="row">Total</th><td>2,400</td><td>240</td><td>240</td><td>2,880 unique geometries</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-shell" id="format">
+      <div class="section-heading" data-reveal>
+        <p class="kicker">05 · Files & inspection</p>
+        <h2>Machine-readable training data and human-readable geometry views.</h2>
+        <p>Every release artifact has a distinct role. Visual exports make annotation errors visible without changing the canonical training samples.</p>
+      </div>
+
+      <div class="format-grid">
+        <article data-reveal><span class="file-pill">.NPZ</span><h3>Canonical sample</h3><p>Raw sampled points, scene parameters, analytic coefficients, labels, and task metadata. The stored <code>points</code> array is never overwritten by visualization logic.</p></article>
+        <article data-reveal><span class="file-pill">.PLY</span><h3>Training-input preview</h3><p>Unaugmented merged point cloud. Regular samples are gray; feature-curve and special points are red for direct inspection.</p></article>
+        <article data-reveal><span class="file-pill">.OBJ</span><h3>Surface preview</h3><p>Higher-resolution analytic mesh with vertex colors. Red vertices expose feature curves, boundaries, and special points on the scene geometry.</p></article>
+        <article data-reveal><span class="file-pill">.JSON</span><h3>Release manifest</h3><p>Dataset identity, release tag, split metadata, sample references, and point-cloud export policy in one auditable index.</p></article>
+      </div>
+
+      <div class="directory-card" data-reveal>
+        <div class="directory-head"><span>Illustrative release layout</span><span>voxfeat5_v1_k128/</span></div>
+        <pre aria-label="Illustrative dataset directory structure"><code><span class="folder">├── train/</span>
+│   ├── corner_00000.npz
+│   ├── corner_00000.ply
+│   └── corner_00000.obj
+<span class="folder">├── val/</span>
+<span class="folder">├── test/</span>
+└── manifest.json</code></pre>
+        <p>Names above illustrate the release convention; exact fields are defined by the manifest shipped with the dataset.</p>
+      </div>
+    </section>
+
+    <section class="section quality-section" id="quality">
+      <div class="section-shell quality-layout">
+        <div class="section-heading compact" data-reveal>
+          <p class="kicker">06 · Quality controls</p>
+          <h2>Checks designed for a reproducible release.</h2>
+          <p>The release audit verifies file presence and integrity at dataset scale, while colored previews support visual inspection at scene scale.</p>
+        </div>
+        <ul class="check-list" data-reveal>
+          <li><span>✓</span><div><strong>8,640 / 8,640 samples indexed</strong><small>7,200 train · 720 validation · 720 test</small></div></li>
+          <li><span>✓</span><div><strong>All manifest references resolved</strong><small>No missing referenced artifact in the completed release audit</small></div></li>
+          <li><span>✓</span><div><strong>Zero empty output files</strong><small>NPZ, PLY, OBJ, and manifest outputs checked after generation</small></div></li>
+          <li><span>✓</span><div><strong>Split identities kept disjoint</strong><small>Density variants inherit the split of their source geometry</small></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-shell" id="use">
+      <div class="section-heading" data-reveal>
+        <p class="kicker">07 · Intended use</p>
+        <h2>What reviewers should—and should not—conclude from VoxFeat-5.</h2>
+      </div>
+      <div class="use-grid">
+        <article class="do" data-reveal><span>Recommended</span><ul><li>Train and compare five-class voxel feature classifiers.</li><li>Study class imbalance and density robustness.</li><li>Ablate geometric encoders under controlled labels.</li><li>Inspect failure modes on analytic edge cases.</li></ul></article>
+        <article class="dont" data-reveal><span>Out of scope</span><ul><li>Claims of full real-scan generalization without external evaluation.</li><li>Benchmarking texture, material, or sensor-specific noise.</li><li>Treating all red preview points as independent raw observations.</li><li>Inferring a public license before the release record is finalized.</li></ul></article>
+      </div>
+    </section>
+
+    <section class="section citation-section" id="citation">
+      <div class="section-shell citation-layout">
+        <div data-reveal>
+          <p class="kicker">08 · Citation & release</p>
+          <h2>Prepared as an ICME supplementary dataset card.</h2>
+          <p>This private draft is ready for structure and visual review. Author names, paper identifier, public download location, checksum list, and license should be filled only after they are finalized.</p>
+        </div>
+        <div class="citation-card" data-reveal>
+          <div class="citation-card-head"><span>BibTeX placeholder</span><button type="button" data-copy-citation>Copy</button></div>
+          <pre><code id="citation-code">@dataset{voxfeat5_2027,
+  title   = {VoxFeat-5: A Synthetic Dataset for
+             Five-Class 3D Surface Feature Learning},
+  author  = {To be finalized},
+  year    = {2027},
+  note    = {Release candidate v1}
+}</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="section-shell footer-layout">
+      <div><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>VoxFeat-5</span></a><p>A synthetic dataset for five-class 3D surface feature learning.</p></div>
+      <div class="footer-meta"><span>Release candidate v1</span><span>Generated at 128³ voxel resolution</span><span>Private review document</span></div>
+    </div>
+  </footer>
+
+  <div class="print-only print-running-header">VoxFeat-5 · Dataset Card · Release Candidate v1</div>
+  <script src="app.js"></script>
+</body>
+</html>
