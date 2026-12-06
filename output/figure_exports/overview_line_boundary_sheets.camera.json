@@ -1,0 +1,55 @@
+{
+  "figure": {
+    "key": "overview_line_boundary_sheets",
+    "title": "Overview · line + boundary sheets",
+    "kind": "line",
+    "filename": "line_00005_d01.npz",
+    "azimuth": -50,
+    "elevation": 24,
+    "width": 900,
+    "height": 700,
+    "include_source": false,
+    "note": "首图右侧子图；故意不显示生成圆柱，只显示混合维中轴目标。"
+  },
+  "nerve_root": "E:\\coding\\python\\SurfaceReconstruction\\NerVE-LoSF",
+  "dataset_root": "H:\\NerVE-LoSF-datasets\\voxfeat5_v1_k128",
+  "scene_path": "H:\\NerVE-LoSF-datasets\\voxfeat5_v1_k128\\train\\line_00005_d01.npz",
+  "image_path": "I:\\2027_ICME\\voxfeat5-dataset-site\\output\\figure_exports\\overview_line_boundary_sheets.png",
+  "window_size": [
+    900,
+    700
+  ],
+  "rendering": {
+    "surface_color": "#A7B8C2",
+    "surface_opacity": 0.42,
+    "mesh_edges_visible": false,
+    "mesh_edge_color": "#9A7B18"
+  },
+  "camera": {
+    "position": [
+      2.210837501706485,
+      -2.874042377680627,
+      1.5457302283849306
+    ],
+    "focal_point": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "view_up": [
+      -0.25214013178375944,
+      0.3007220237682935,
+      0.9197780266807696
+    ],
+    "view_angle": 30.0,
+    "parallel_projection": false,
+    "parallel_scale": 1.020193763562435,
+    "clipping_range": [
+      2.0751270082626343,
+      6.300897272306996
+    ],
+    "distance": 3.941726016176012,
+    "azimuth": -52.43096118726062,
+    "elevation": 23.088066432307784
+  }
+}

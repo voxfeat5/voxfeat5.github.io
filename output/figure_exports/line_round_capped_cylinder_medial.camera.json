@@ -1,0 +1,55 @@
+{
+  "figure": {
+    "key": "line_round_capped_cylinder_medial",
+    "title": "Line · round_capped_cylinder_medial",
+    "kind": "line",
+    "filename": "line_00001_d01.npz",
+    "azimuth": -50,
+    "elevation": 24,
+    "width": 760,
+    "height": 570,
+    "include_source": true,
+    "note": ""
+  },
+  "nerve_root": "E:\\coding\\python\\SurfaceReconstruction\\NerVE-LoSF",
+  "dataset_root": "H:\\NerVE-LoSF-datasets\\voxfeat5_v1_k128",
+  "scene_path": "H:\\NerVE-LoSF-datasets\\voxfeat5_v1_k128\\train\\line_00001_d01.npz",
+  "image_path": "I:\\2027_ICME\\voxfeat5-dataset-site\\output\\figure_exports\\line_round_capped_cylinder_medial.png",
+  "window_size": [
+    760,
+    570
+  ],
+  "rendering": {
+    "surface_color": "#A7B8C2",
+    "surface_opacity": 0.42,
+    "mesh_edges_visible": false,
+    "mesh_edge_color": "#9A7B18"
+  },
+  "camera": {
+    "position": [
+      2.052409177039501,
+      -2.4459774143639423,
+      1.4216137435285716
+    ],
+    "focal_point": [
+      -9.569221239520698e-06,
+      0.0,
+      0.0
+    ],
+    "view_up": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "view_angle": 30.0,
+    "parallel_projection": false,
+    "parallel_scale": 0.9046165814377208,
+    "clipping_range": [
+      2.5664502548862873,
+      4.672667546580473
+    ],
+    "distance": 3.495170075600091,
+    "azimuth": -50.00000000000001,
+    "elevation": 23.999999999999996
+  }
+}

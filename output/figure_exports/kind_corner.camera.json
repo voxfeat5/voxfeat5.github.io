@@ -1,0 +1,55 @@
+{
+  "figure": {
+    "key": "kind_corner",
+    "title": "Kind · corner",
+    "kind": "corner",
+    "filename": "corner_00094_d01.npz",
+    "azimuth": -48,
+    "elevation": 28,
+    "width": 900,
+    "height": 700,
+    "include_source": false,
+    "note": ""
+  },
+  "nerve_root": "E:\\coding\\python\\SurfaceReconstruction\\NerVE-LoSF",
+  "dataset_root": "H:\\NerVE-LoSF-datasets\\voxfeat5_v1_k128",
+  "scene_path": "H:\\NerVE-LoSF-datasets\\voxfeat5_v1_k128\\train\\corner_00094_d01.npz",
+  "image_path": "I:\\2027_ICME\\voxfeat5-dataset-site\\output\\figure_exports\\kind_corner.png",
+  "window_size": [
+    900,
+    700
+  ],
+  "rendering": {
+    "surface_color": "#A7B8C2",
+    "surface_opacity": 0.42,
+    "mesh_edges_visible": false,
+    "mesh_edge_color": "#9A7B18"
+  },
+  "camera": {
+    "position": [
+      0.8875160654357306,
+      -1.5542911144574667,
+      2.9695691024768145
+    ],
+    "focal_point": [
+      0.13093755972863932,
+      -0.18025203455938904,
+      -0.1338886768619394
+    ],
+    "view_up": [
+      -0.5752149626402753,
+      0.6868144700257625,
+      0.4443125369804207
+    ],
+    "view_angle": 30.0,
+    "parallel_projection": false,
+    "parallel_scale": 0.9,
+    "clipping_range": [
+      1.8684290221838897,
+      5.466273537809245
+    ],
+    "distance": 3.4773329746406745,
+    "azimuth": -61.161776737609166,
+    "elevation": 63.18683541428141
+  }
+}

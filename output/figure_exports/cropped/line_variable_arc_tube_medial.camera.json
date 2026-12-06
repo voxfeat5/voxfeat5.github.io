@@ -1,0 +1,80 @@
+{
+  "figure": {
+    "key": "line_variable_arc_tube_medial",
+    "title": "Line · variable_arc_tube_medial",
+    "kind": "line",
+    "filename": "line_00007_d01.npz",
+    "azimuth": -50,
+    "elevation": 24,
+    "width": 760,
+    "height": 570,
+    "include_source": true,
+    "note": ""
+  },
+  "nerve_root": "E:\\coding\\python\\SurfaceReconstruction\\NerVE-LoSF",
+  "dataset_root": "H:\\NerVE-LoSF-datasets\\voxfeat5_v1_k128",
+  "scene_path": "H:\\NerVE-LoSF-datasets\\voxfeat5_v1_k128\\train\\line_00007_d01.npz",
+  "image_path": "I:\\2027_ICME\\voxfeat5-dataset-site\\output\\figure_exports\\cropped\\line_variable_arc_tube_medial.png",
+  "window_size": [
+    760,
+    570
+  ],
+  "rendering": {
+    "surface_color": "#A7B8C2",
+    "surface_opacity": 0.42,
+    "mesh_edges_visible": false,
+    "mesh_edge_color": "#9A7B18"
+  },
+  "camera": {
+    "position": [
+      2.3377706760592782,
+      -2.7860016894206683,
+      1.6192271867571049
+    ],
+    "focal_point": [
+      2.3635331917015723e-05,
+      1.674494264697346e-05,
+      -2.0020006159152115e-05
+    ],
+    "view_up": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "view_angle": 30.0,
+    "parallel_projection": false,
+    "parallel_scale": 1.030376837135102,
+    "clipping_range": [
+      1.9754049155721187,
+      6.515392579292827
+    ],
+    "distance": 3.9810703911953613,
+    "azimuth": -50.0,
+    "elevation": 24.000000000000004
+  },
+  "source_image_path": "I:\\2027_ICME\\voxfeat5-dataset-site\\output\\figure_exports\\line_variable_arc_tube_medial.png",
+  "crop": {
+    "original_size": [
+      760,
+      570
+    ],
+    "detected_content_box": [
+      141,
+      184,
+      558,
+      391
+    ],
+    "crop_box": [
+      124,
+      167,
+      575,
+      408
+    ],
+    "cropped_size": [
+      451,
+      241
+    ],
+    "threshold": 7,
+    "padding": 17
+  }
+}

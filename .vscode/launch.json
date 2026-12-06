@@ -1,0 +1,20 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "VoxFeat-5 figure viewer",
+      "type": "debugpy",
+      "request": "launch",
+      "python": "F:/anaconda3/envs/NerVE/python.exe",
+      "program": "${workspaceFolder}/tools/figure_viewers/view_dataset_figures.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "justMyCode": true,
+      "args": [
+        "--nerve-root", "E:/coding/python/SurfaceReconstruction/NerVE-LoSF",
+        "--dataset-root", "H:/NerVE-LoSF-datasets/voxfeat5_v1_k128",
+        "--output-dir", "${workspaceFolder}/output/figure_exports"
+      ]
+    }
+  ]
+}

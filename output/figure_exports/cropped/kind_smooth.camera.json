@@ -1,0 +1,80 @@
+{
+  "figure": {
+    "key": "kind_smooth",
+    "title": "Kind · smooth",
+    "kind": "smooth",
+    "filename": "smooth_00000_d01.npz",
+    "azimuth": -58,
+    "elevation": 27,
+    "width": 900,
+    "height": 700,
+    "include_source": false,
+    "note": ""
+  },
+  "nerve_root": "E:\\coding\\python\\SurfaceReconstruction\\NerVE-LoSF",
+  "dataset_root": "H:\\NerVE-LoSF-datasets\\voxfeat5_v1_k128",
+  "scene_path": "H:\\NerVE-LoSF-datasets\\voxfeat5_v1_k128\\train\\smooth_00000_d01.npz",
+  "image_path": "I:\\2027_ICME\\voxfeat5-dataset-site\\output\\figure_exports\\cropped\\kind_smooth.png",
+  "window_size": [
+    900,
+    700
+  ],
+  "rendering": {
+    "surface_color": "#A7B8C2",
+    "surface_opacity": 0.42,
+    "mesh_edges_visible": false,
+    "mesh_edge_color": "#9A7B18"
+  },
+  "camera": {
+    "position": [
+      1.641862828850449,
+      -2.627529776958391,
+      1.5786761349179115
+    ],
+    "focal_point": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "view_up": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "view_angle": 30.0,
+    "parallel_projection": false,
+    "parallel_scale": 0.9,
+    "clipping_range": [
+      1.8571012555636486,
+      5.525258429196503
+    ],
+    "distance": 3.4773329746406465,
+    "azimuth": -58.00000000000002,
+    "elevation": 26.999999999999993
+  },
+  "source_image_path": "I:\\2027_ICME\\voxfeat5-dataset-site\\output\\figure_exports\\kind_smooth.png",
+  "crop": {
+    "original_size": [
+      900,
+      700
+    ],
+    "detected_content_box": [
+      96,
+      213,
+      770,
+      533
+    ],
+    "crop_box": [
+      69,
+      186,
+      797,
+      560
+    ],
+    "cropped_size": [
+      728,
+      374
+    ],
+    "threshold": 7,
+    "padding": 27
+  }
+}

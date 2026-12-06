@@ -1,0 +1,55 @@
+{
+  "figure": {
+    "key": "internal_convex_perturbed_octahedron",
+    "title": "Internal · convex_medial / perturbed_octahedron",
+    "kind": "internal",
+    "filename": "internal_00154_d01.npz",
+    "azimuth": -152,
+    "elevation": 28,
+    "width": 760,
+    "height": 570,
+    "include_source": false,
+    "note": ""
+  },
+  "nerve_root": "E:\\coding\\python\\SurfaceReconstruction\\NerVE-LoSF",
+  "dataset_root": "H:\\NerVE-LoSF-datasets\\voxfeat5_v1_k128",
+  "scene_path": "H:\\NerVE-LoSF-datasets\\voxfeat5_v1_k128\\train\\internal_00154_d01.npz",
+  "image_path": "I:\\2027_ICME\\voxfeat5-dataset-site\\output\\figure_exports\\internal_convex_perturbed_octahedron.png",
+  "window_size": [
+    760,
+    570
+  ],
+  "rendering": {
+    "surface_color": "#A7B8C2",
+    "surface_opacity": 0.42,
+    "mesh_edges_visible": false,
+    "mesh_edge_color": "#9A7B18"
+  },
+  "camera": {
+    "position": [
+      0.6577201869156789,
+      0.9353238770113859,
+      2.7076870169272795
+    ],
+    "focal_point": [
+      0.0,
+      -5.551115123125783e-17,
+      -5.551115123125783e-17
+    ],
+    "view_up": [
+      0.23864708585734307,
+      0.8985343154880441,
+      -0.3683526195131915
+    ],
+    "view_angle": 30.0,
+    "parallel_projection": false,
+    "parallel_scale": 1.1137779023611205,
+    "clipping_range": [
+      0.8709838675652637,
+      5.549785582307205
+    ],
+    "distance": 2.939216831201903,
+    "azimuth": 54.88509546761558,
+    "elevation": 67.10618104410666
+  }
+}

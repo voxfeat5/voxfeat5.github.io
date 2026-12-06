@@ -1,0 +1,55 @@
+{
+  "figure": {
+    "key": "internal_curved_sheets",
+    "title": "Internal · curved_sheets",
+    "kind": "internal",
+    "filename": "internal_00270_d01.npz",
+    "azimuth": -58,
+    "elevation": 18,
+    "width": 760,
+    "height": 570,
+    "include_source": false,
+    "note": ""
+  },
+  "nerve_root": "E:\\coding\\python\\SurfaceReconstruction\\NerVE-LoSF",
+  "dataset_root": "H:\\NerVE-LoSF-datasets\\voxfeat5_v1_k128",
+  "scene_path": "H:\\NerVE-LoSF-datasets\\voxfeat5_v1_k128\\train\\internal_00270_d01.npz",
+  "image_path": "I:\\2027_ICME\\voxfeat5-dataset-site\\output\\figure_exports\\internal_curved_sheets.png",
+  "window_size": [
+    760,
+    570
+  ],
+  "rendering": {
+    "surface_color": "#A7B8C2",
+    "surface_opacity": 0.42,
+    "mesh_edges_visible": false,
+    "mesh_edge_color": "#9A7B18"
+  },
+  "camera": {
+    "position": [
+      1.5103928463088145,
+      -2.2444938673640618,
+      2.67868376582793
+    ],
+    "focal_point": [
+      0.0,
+      2.7755575615628914e-17,
+      0.0
+    ],
+    "view_up": [
+      -0.3788147363492437,
+      0.5930304808203171,
+      0.7105028109322838
+    ],
+    "view_angle": 30.0,
+    "parallel_projection": false,
+    "parallel_scale": 0.9853627530386061,
+    "clipping_range": [
+      1.8301384983692452,
+      6.304981707205572
+    ],
+    "distance": 3.8071493256931523,
+    "azimuth": -56.06210863787995,
+    "elevation": 44.71598963442262
+  }
+}

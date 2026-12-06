@@ -1,0 +1,55 @@
+{
+  "figure": {
+    "key": "overview_internal_seam_boundary",
+    "title": "Overview · internal seam + boundary",
+    "kind": "internal",
+    "filename": "internal_00270_d01.npz",
+    "azimuth": -58,
+    "elevation": 18,
+    "width": 900,
+    "height": 700,
+    "include_source": false,
+    "note": "首图中间子图；导出后与另外两个 overview 子图合成。"
+  },
+  "nerve_root": "E:\\coding\\python\\SurfaceReconstruction\\NerVE-LoSF",
+  "dataset_root": "H:\\NerVE-LoSF-datasets\\voxfeat5_v1_k128",
+  "scene_path": "H:\\NerVE-LoSF-datasets\\voxfeat5_v1_k128\\train\\internal_00270_d01.npz",
+  "image_path": "I:\\2027_ICME\\voxfeat5-dataset-site\\output\\figure_exports\\overview_internal_seam_boundary.png",
+  "window_size": [
+    900,
+    700
+  ],
+  "rendering": {
+    "surface_color": "#A7B8C2",
+    "surface_opacity": 0.42,
+    "mesh_edges_visible": false,
+    "mesh_edge_color": "#9A7B18"
+  },
+  "camera": {
+    "position": [
+      0.5875022461170223,
+      -1.1497012737762735,
+      3.5815379489837165
+    ],
+    "focal_point": [
+      0.0,
+      2.7755575615628914e-17,
+      0.0
+    ],
+    "view_up": [
+      -0.5279326481575086,
+      0.77962130753272,
+      0.33686456603562887
+    ],
+    "view_angle": 30.0,
+    "parallel_projection": false,
+    "parallel_scale": 0.9853627530386061,
+    "clipping_range": [
+      1.9566253549562602,
+      6.145760814868649
+    ],
+    "distance": 3.8071493256931515,
+    "azimuth": -62.93277413886253,
+    "elevation": 70.17621635261254
+  }
+}

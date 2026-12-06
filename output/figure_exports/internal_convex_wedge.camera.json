@@ -1,0 +1,55 @@
+{
+  "figure": {
+    "key": "internal_convex_wedge",
+    "title": "Internal · convex_medial / wedge",
+    "kind": "internal",
+    "filename": "internal_00151_d01.npz",
+    "azimuth": 6,
+    "elevation": 19,
+    "width": 760,
+    "height": 570,
+    "include_source": false,
+    "note": ""
+  },
+  "nerve_root": "E:\\coding\\python\\SurfaceReconstruction\\NerVE-LoSF",
+  "dataset_root": "H:\\NerVE-LoSF-datasets\\voxfeat5_v1_k128",
+  "scene_path": "H:\\NerVE-LoSF-datasets\\voxfeat5_v1_k128\\train\\internal_00151_d01.npz",
+  "image_path": "I:\\2027_ICME\\voxfeat5-dataset-site\\output\\figure_exports\\internal_convex_wedge.png",
+  "window_size": [
+    760,
+    570
+  ],
+  "rendering": {
+    "surface_color": "#A7B8C2",
+    "surface_opacity": 0.42,
+    "mesh_edges_visible": false,
+    "mesh_edge_color": "#9A7B18"
+  },
+  "camera": {
+    "position": [
+      3.2780091851662254,
+      -0.3145162279529515,
+      2.8275200767350226
+    ],
+    "focal_point": [
+      -5.551115123125783e-17,
+      -5.551115123125783e-17,
+      0.0
+    ],
+    "view_up": [
+      -0.654729267413989,
+      -0.03651605105214893,
+      0.7549809033393482
+    ],
+    "view_angle": 30.0,
+    "parallel_projection": false,
+    "parallel_scale": 1.1233800408436545,
+    "clipping_range": [
+      2.5458802184716482,
+      6.609816214415653
+    ],
+    "distance": 4.340407176754218,
+    "azimuth": -5.4806001998711,
+    "elevation": 40.650350806801285
+  }
+}

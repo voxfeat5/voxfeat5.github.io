@@ -1,0 +1,55 @@
+{
+  "figure": {
+    "key": "overview_external_cuboid",
+    "title": "Overview · external cuboid",
+    "kind": "cuboid",
+    "filename": "cuboid_00080_d01.npz",
+    "azimuth": -42,
+    "elevation": 25,
+    "width": 900,
+    "height": 700,
+    "include_source": false,
+    "note": "首图第二个子图；中等纵横比，用于清晰展示 external 边。"
+  },
+  "nerve_root": "E:\\coding\\python\\SurfaceReconstruction\\NerVE-LoSF",
+  "dataset_root": "H:\\NerVE-LoSF-datasets\\voxfeat5_v1_k128",
+  "scene_path": "H:\\NerVE-LoSF-datasets\\voxfeat5_v1_k128\\train\\cuboid_00080_d01.npz",
+  "image_path": "I:\\2027_ICME\\voxfeat5-dataset-site\\output\\figure_exports\\overview_external_cuboid.png",
+  "window_size": [
+    900,
+    700
+  ],
+  "rendering": {
+    "surface_color": "#A7B8C2",
+    "surface_opacity": 0.42,
+    "mesh_edges_visible": false,
+    "mesh_edge_color": "#9A7B18"
+  },
+  "camera": {
+    "position": [
+      2.342046149515121,
+      -2.1087878249555985,
+      1.4695844172362456
+    ],
+    "focal_point": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "view_up": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "view_angle": 30.0,
+    "parallel_projection": false,
+    "parallel_scale": 0.9,
+    "clipping_range": [
+      1.7621957538998418,
+      5.64472490239642
+    ],
+    "distance": 3.477332974640646,
+    "azimuth": -42.0,
+    "elevation": 25.0
+  }
+}

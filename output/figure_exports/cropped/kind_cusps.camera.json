@@ -1,0 +1,80 @@
+{
+  "figure": {
+    "key": "kind_cusps",
+    "title": "Kind · cusps",
+    "kind": "cusps",
+    "filename": "cusps_00000_d01.npz",
+    "azimuth": -48,
+    "elevation": 22,
+    "width": 900,
+    "height": 700,
+    "include_source": false,
+    "note": ""
+  },
+  "nerve_root": "E:\\coding\\python\\SurfaceReconstruction\\NerVE-LoSF",
+  "dataset_root": "H:\\NerVE-LoSF-datasets\\voxfeat5_v1_k128",
+  "scene_path": "H:\\NerVE-LoSF-datasets\\voxfeat5_v1_k128\\train\\cusps_00000_d01.npz",
+  "image_path": "I:\\2027_ICME\\voxfeat5-dataset-site\\output\\figure_exports\\cropped\\kind_cusps.png",
+  "window_size": [
+    900,
+    700
+  ],
+  "rendering": {
+    "surface_color": "#A7B8C2",
+    "surface_opacity": 0.42,
+    "mesh_edges_visible": false,
+    "mesh_edge_color": "#9A7B18"
+  },
+  "camera": {
+    "position": [
+      -0.038666828855773,
+      -3.343473229107841,
+      0.9547440804261739
+    ],
+    "focal_point": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "view_up": [
+      -0.44991833671471937,
+      0.25002542018113144,
+      0.8573568565953791
+    ],
+    "view_angle": 30.0,
+    "parallel_projection": false,
+    "parallel_scale": 0.9000000000000001,
+    "clipping_range": [
+      2.1163682694592394,
+      5.198894675523988
+    ],
+    "distance": 3.4773329746406794,
+    "azimuth": -90.66258862791915,
+    "elevation": 15.93592394199071
+  },
+  "source_image_path": "I:\\2027_ICME\\voxfeat5-dataset-site\\output\\figure_exports\\kind_cusps.png",
+  "crop": {
+    "original_size": [
+      900,
+      700
+    ],
+    "detected_content_box": [
+      121,
+      231,
+      624,
+      661
+    ],
+    "crop_box": [
+      101,
+      211,
+      644,
+      681
+    ],
+    "cropped_size": [
+      543,
+      470
+    ],
+    "threshold": 7,
+    "padding": 20
+  }
+}

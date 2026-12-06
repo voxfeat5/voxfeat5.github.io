@@ -1,0 +1,55 @@
+{
+  "figure": {
+    "key": "line_variable_flat_parabolic_tube_medial",
+    "title": "Line · variable_flat_parabolic_tube_medial",
+    "kind": "line",
+    "filename": "line_00011_d01.npz",
+    "azimuth": -50,
+    "elevation": 24,
+    "width": 760,
+    "height": 570,
+    "include_source": true,
+    "note": ""
+  },
+  "nerve_root": "E:\\coding\\python\\SurfaceReconstruction\\NerVE-LoSF",
+  "dataset_root": "H:\\NerVE-LoSF-datasets\\voxfeat5_v1_k128",
+  "scene_path": "H:\\NerVE-LoSF-datasets\\voxfeat5_v1_k128\\train\\line_00011_d01.npz",
+  "image_path": "I:\\2027_ICME\\voxfeat5-dataset-site\\output\\figure_exports\\line_variable_flat_parabolic_tube_medial.png",
+  "window_size": [
+    760,
+    570
+  ],
+  "rendering": {
+    "surface_color": "#A7B8C2",
+    "surface_opacity": 0.42,
+    "mesh_edges_visible": false,
+    "mesh_edge_color": "#9A7B18"
+  },
+  "camera": {
+    "position": [
+      2.153260010232399,
+      -2.5661789496323517,
+      1.4914612064507686
+    ],
+    "focal_point": [
+      7.628630757372523e-07,
+      -2.450579325634361e-05,
+      0.0
+    ],
+    "view_up": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "view_angle": 30.0,
+    "parallel_projection": false,
+    "parallel_scale": 0.9490626719587257,
+    "clipping_range": [
+      2.3758392325117113,
+      5.300916564952187
+    ],
+    "distance": 3.666896582447373,
+    "azimuth": -50.0,
+    "elevation": 24.000000000000004
+  }
+}

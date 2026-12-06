@@ -1,0 +1,80 @@
+{
+  "figure": {
+    "key": "kind_saddle",
+    "title": "Kind · saddle",
+    "kind": "saddle",
+    "filename": "saddle_00070_d01.npz",
+    "azimuth": 60,
+    "elevation": 35,
+    "width": 900,
+    "height": 700,
+    "include_source": false,
+    "note": ""
+  },
+  "nerve_root": "E:\\coding\\python\\SurfaceReconstruction\\NerVE-LoSF",
+  "dataset_root": "H:\\NerVE-LoSF-datasets\\voxfeat5_v1_k128",
+  "scene_path": "H:\\NerVE-LoSF-datasets\\voxfeat5_v1_k128\\train\\saddle_00070_d01.npz",
+  "image_path": "I:\\2027_ICME\\voxfeat5-dataset-site\\output\\figure_exports\\cropped\\kind_saddle.png",
+  "window_size": [
+    900,
+    700
+  ],
+  "rendering": {
+    "surface_color": "#A7B8C2",
+    "surface_opacity": 0.42,
+    "mesh_edges_visible": false,
+    "mesh_edge_color": "#9A7B18"
+  },
+  "camera": {
+    "position": [
+      2.1631144913984115,
+      2.2064942295436247,
+      1.5950434253073411
+    ],
+    "focal_point": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "view_up": [
+      -0.09150047277317513,
+      -0.5229149183160711,
+      0.8474595280512116
+    ],
+    "view_angle": 30.0,
+    "parallel_projection": false,
+    "parallel_scale": 0.9,
+    "clipping_range": [
+      1.6804805017586464,
+      5.7475875690365115
+    ],
+    "distance": 3.477332974640665,
+    "azimuth": 45.56879103410257,
+    "elevation": 27.303081864578903
+  },
+  "source_image_path": "I:\\2027_ICME\\voxfeat5-dataset-site\\output\\figure_exports\\kind_saddle.png",
+  "crop": {
+    "original_size": [
+      900,
+      700
+    ],
+    "detected_content_box": [
+      229,
+      68,
+      791,
+      683
+    ],
+    "crop_box": [
+      204,
+      43,
+      816,
+      708
+    ],
+    "cropped_size": [
+      612,
+      665
+    ],
+    "threshold": 7,
+    "padding": 25
+  }
+}

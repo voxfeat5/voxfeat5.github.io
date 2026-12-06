@@ -1,0 +1,55 @@
+{
+  "figure": {
+    "key": "internal_convex_frustum",
+    "title": "Internal · convex_medial / frustum",
+    "kind": "internal",
+    "filename": "internal_00153_d01.npz",
+    "azimuth": 139,
+    "elevation": 53,
+    "width": 760,
+    "height": 570,
+    "include_source": false,
+    "note": ""
+  },
+  "nerve_root": "E:\\coding\\python\\SurfaceReconstruction\\NerVE-LoSF",
+  "dataset_root": "H:\\NerVE-LoSF-datasets\\voxfeat5_v1_k128",
+  "scene_path": "H:\\NerVE-LoSF-datasets\\voxfeat5_v1_k128\\train\\internal_00153_d01.npz",
+  "image_path": "I:\\2027_ICME\\voxfeat5-dataset-site\\output\\figure_exports\\internal_convex_frustum.png",
+  "window_size": [
+    760,
+    570
+  ],
+  "rendering": {
+    "surface_color": "#A7B8C2",
+    "surface_opacity": 0.42,
+    "mesh_edges_visible": false,
+    "mesh_edge_color": "#9A7B18"
+  },
+  "camera": {
+    "position": [
+      -3.350534256089541,
+      -1.0866619292294724,
+      1.518261121352522
+    ],
+    "focal_point": [
+      0.0,
+      5.551115123125783e-17,
+      0.0
+    ],
+    "view_up": [
+      0.4865159046897314,
+      -0.5344424354115612,
+      0.6911393186003033
+    ],
+    "view_angle": 30.0,
+    "parallel_projection": false,
+    "parallel_scale": 1.2012071631029384,
+    "clipping_range": [
+      1.6300876705509124,
+      6.621197280917575
+    ],
+    "distance": 3.8356265175687825,
+    "azimuth": -162.03082667584903,
+    "elevation": 23.3178316756327
+  }
+}

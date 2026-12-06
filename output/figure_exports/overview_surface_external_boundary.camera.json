@@ -1,0 +1,55 @@
+{
+  "figure": {
+    "key": "overview_surface_external_boundary",
+    "title": "Overview · surface / external / boundary",
+    "kind": "crease",
+    "filename": "crease_00003_d01.npz",
+    "azimuth": -105,
+    "elevation": -30,
+    "width": 900,
+    "height": 700,
+    "include_source": false,
+    "note": "首图左侧子图；导出后与另外两个 overview 子图合成。"
+  },
+  "nerve_root": "E:\\coding\\python\\SurfaceReconstruction\\NerVE-LoSF",
+  "dataset_root": "H:\\NerVE-LoSF-datasets\\voxfeat5_v1_k128",
+  "scene_path": "H:\\NerVE-LoSF-datasets\\voxfeat5_v1_k128\\train\\crease_00003_d01.npz",
+  "image_path": "I:\\2027_ICME\\voxfeat5-dataset-site\\output\\figure_exports\\overview_surface_external_boundary.png",
+  "window_size": [
+    900,
+    700
+  ],
+  "rendering": {
+    "surface_color": "#A7B8C2",
+    "surface_opacity": 0.42,
+    "mesh_edges_visible": false,
+    "mesh_edge_color": "#9A7B18"
+  },
+  "camera": {
+    "position": [
+      -0.7794228634059951,
+      -2.9088457268119896,
+      -1.7386664873203226
+    ],
+    "focal_point": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "view_up": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "view_angle": 30.0,
+    "parallel_projection": false,
+    "parallel_scale": 0.8999999999999999,
+    "clipping_range": [
+      1.8294237069265709,
+      5.560098760521063
+    ],
+    "distance": 3.477332974640646,
+    "azimuth": -105.00000000000001,
+    "elevation": -29.999999999999996
+  }
+}

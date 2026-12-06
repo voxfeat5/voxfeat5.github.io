@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="VoxFeat-5 is a synthetic dataset with analytic five-class supervision for local 3D surface features and reconstruction-ready geometry.">
+  <meta name="theme-color" content="#ffffff">
+  <title>VoxFeat-5 — Dataset Card</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="#overview" aria-label="VoxFeat-5 home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span>VoxFeat-5</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#overview">Introduction</a>
+        <a href="#kinds">Kinds</a>
+        <a href="#files">Files</a>
+        <a href="#generation">Generation</a>
+        <a href="#release">Release</a>
+      </nav>
+      <button class="print-button" type="button" data-print>Print / save PDF</button>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="hero section-shell" id="overview">
+      <div class="hero-intro">
+        <div>
+          <p class="eyebrow">Dataset card · release candidate v1</p>
+          <h1>One dataset for <em>five geometric roles</em> and reconstruction-ready supervision.</h1>
+        </div>
+        <div class="hero-summary">
+          <p>VoxFeat-5 is a synthetic 3D dataset for learning local surface features at voxel scale. Instead of collapsing every sharp or special structure into one positive class, it separates <strong>smooth regions, exterior creases, internal seams, medial lines, and open boundaries</strong>.</p>
+          <p>Its supervision is not limited to voxel labels. Every scene retains an analytic description of feature curves and special points, together with colored surface geometry that can supervise or evaluate downstream surface reconstruction.</p>
+          <p>Geometrically, the dataset spans three complementary regimes. Open graph surfaces carry explicit boundary curves; cylinders, cones, and cuboids provide complete closed surfaces; and mixed-dimensional scenes combine one-dimensional curves with two-dimensional sheets. VoxFeat-5 represents this line–surface setting through medial geometry, whose structures commonly contain curve-like and sheet-like components together with their seams and junctions.</p>
+        </div>
+      </div>
+
+      <div class="palette-card hero-palette">
+        <div><p class="mini-label">Fixed export palette</p><h3>One mapping across OBJ, PLY, figures, and documentation.</h3></div>
+        <ul class="palette-list">
+          <li><i class="c0"></i><span><b>0</b> non_feature</span><code>#A7B8C2</code></li>
+          <li><i class="c1"></i><span><b>1</b> external</span><code>#2EA361</code></li>
+          <li><i class="c2"></i><span><b>2</b> internal</span><code>#D62E26</code></li>
+          <li><i class="c3"></i><span><b>3</b> line</span><code>#F28C1A</code></li>
+          <li><i class="c4"></i><span><b>4</b> boundary</span><code>#00A6C7</code></li>
+        </ul>
+      </div>
+
+      <figure class="class-overview">
+        <div class="overview-triptych">
+          <img src="assets/overview-surface-external-boundary.png" alt="Surface sample showing an exterior crease and analytic boundary.">
+          <img src="assets/overview-external-cuboid.png" alt="Compact cuboid sample with twelve green external feature edges and eight exact corners.">
+          <img src="assets/overview-internal-seam-boundary.png" alt="Mixed-dimensional surface sample showing an internal seam and boundaries.">
+          <img src="assets/overview-line-boundary-sheets.png" alt="Flat-capped medial target combining a one-dimensional centerline and boundary sheets.">
+        </div>
+        <figcaption>Real samples rendered from released analytic geometry. Together they show smooth faces, external creases, internal seams, medial lines, and open boundaries. Blue-gray: non-feature; green: external; red: internal; orange: line; cyan: boundary.</figcaption>
+      </figure>
+
+      <dl class="metric-strip">
+        <div><dt>8,640</dt><dd>point-cloud samples</dd></div>
+        <div><dt>2,880</dt><dd>unique geometries</dd></div>
+        <div><dt>5</dt><dd>semantic classes</dd></div>
+        <div><dt>10</dt><dd>top-level kinds</dd></div>
+        <div><dt>128³</dt><dd>voxel resolution</dd></div>
+        <div><dt>153.9 GB</dt><dd>release size</dd></div>
+      </dl>
+
+      <div class="advantage-grid">
+        <article><span>Five-class semantics</span><h2>Beyond edge / non-edge.</h2><p>The label space explicitly distinguishes structures that have different geometric roles and reconstruction behavior. This supports class-specific analysis without maintaining separate datasets.</p></article>
+        <article><span>Reconstruction-ready</span><h2>OBJ is supervision, not decoration.</h2><p>Meshes are generated from the same analytic construction as the point cloud. Vertex colors identify known feature classes, supporting surface reconstruction, feature-aware meshing, and visual auditing.</p></article>
+        <article><span>Equation-level ground truth</span><h2>Curves remain analytic.</h2><p>NPZ files store curve coefficients, parameter domains, formula families, semantic types, special vertices, and generation parameters—not only sampled points or voxel labels.</p></article>
+      </div>
+
+      <aside class="positioning-note">
+        <strong>Dataset position</strong>
+        <p>Many local-feature pipelines use a binary feature target or focus on externally visible sharp edges. VoxFeat-5 provides a broader, unified five-class schema while keeping synchronized point, voxel, curve, and mesh representations. We present it as a complementary analytic benchmark rather than a replacement for real-scan datasets.</p>
+      </aside>
+    </section>
+
+    <section class="section kinds-section" id="kinds">
+      <div class="section-shell">
+        <div class="section-heading">
+          <p class="kicker">Geometry catalogue</p>
+          <h2>Ten top-level <code>kind</code> values, each with explicit outputs.</h2>
+          <p>The sections below use images rendered from real release samples. Every illustration shows all feature classes present in that model. Every kind exports NPZ, OBJ, and PLY; medial families additionally preserve the generating shape when one exists.</p>
+        </div>
+
+        <div class="kind-sections">
+          <article class="kind-section">
+            <div class="kind-visual"><img src="assets/kind-smooth.png" alt="Fixed-color smooth quadratic surface with cyan analytic boundary."></div>
+            <div class="kind-copy"><p class="kind-index">Surface graph</p><h3><code>smooth</code></h3><p>Quadratic graph surfaces, including planar cases. The interior is ordinary smooth geometry; the open perimeter is stored as an exact analytic boundary.</p><div class="labels"><i class="c0"></i>non_feature <i class="c4"></i>boundary</div><div class="outputs">NPZ · surface OBJ · input PLY</div></div>
+          </article>
+
+          <article class="kind-section">
+            <div class="kind-visual"><img src="assets/kind-crease.png" alt="Fixed-color graph sheets with a green analytic exterior crease."></div>
+            <div class="kind-copy"><p class="kind-index">Surface graph</p><h3><code>crease</code></h3><p>Two graph sheets meet along a straight analytic crease. Its direction, slopes, and overall scale vary while the green feature line remains exact.</p><div class="labels"><i class="c1"></i>external <i class="c4"></i>boundary</div><div class="outputs">NPZ · surface OBJ · input PLY</div></div>
+          </article>
+
+          <article class="kind-section">
+            <div class="kind-visual"><img src="assets/kind-cusps.png" alt="Fixed-color cusp surface with green apex and cyan boundary."></div>
+            <div class="kind-copy"><p class="kind-index">Surface graph</p><h3><code>cusps</code></h3><p>Radial cusp graphs with an exact isolated apex. The special point is labeled external, and the open perimeter is represented independently as boundary.</p><div class="labels"><i class="c1"></i>external <i class="c4"></i>boundary</div><div class="outputs">NPZ · surface OBJ · input PLY</div></div>
+          </article>
+
+          <article class="kind-section">
+            <div class="kind-visual"><img src="assets/kind-saddle.png" alt="Oblique view of a piecewise saddle showing intersecting feature branches."></div>
+            <div class="kind-copy"><p class="kind-index">Surface graph</p><h3><code>saddle</code></h3><p>Piecewise saddle graphs with diagonal branches, hyperbolic transition curves, and explicit junction points. The oblique view exposes the opposing surface curvature instead of flattening it into a silhouette.</p><div class="labels"><i class="c1"></i>external <i class="c4"></i>boundary</div><div class="outputs">NPZ · surface OBJ · input PLY</div></div>
+          </article>
+
+          <article class="kind-section">
+            <div class="kind-visual"><img src="assets/kind-corner.png" alt="Piecewise planar corner with four green feature branches."></div>
+            <div class="kind-copy"><p class="kind-index">Surface graph</p><h3><code>corner</code></h3><p>Four piecewise-planar patches meet at one exact corner with four outgoing feature curves. Both the central special point and the branches are explicitly supervised.</p><div class="labels"><i class="c1"></i>external <i class="c4"></i>boundary</div><div class="outputs">NPZ · surface OBJ · input PLY</div></div>
+          </article>
+
+          <article class="kind-section">
+            <div class="kind-visual"><img src="assets/kind-cylinder.png" alt="Capped cylinder with green circular side-cap junctions."></div>
+            <div class="kind-copy"><p class="kind-index">Closed solid</p><h3><code>cylinder</code></h3><p>Closed capped cylinders. The two circular side-cap junctions are exact exterior curves; all remaining surface regions are smooth.</p><div class="labels"><i class="c0"></i>non_feature <i class="c1"></i>external</div><div class="outputs">NPZ · closed-surface OBJ · input PLY</div></div>
+          </article>
+
+          <article class="kind-section">
+            <div class="kind-visual"><img src="assets/kind-cone.png" alt="Closed cone with green base rim and apex."></div>
+            <div class="kind-copy"><p class="kind-index">Closed solid</p><h3><code>cone</code></h3><p>Closed cones with an analytic circular base seam and an exact isolated apex. The surface remains a fixed neutral color so the green features remain legible.</p><div class="labels"><i class="c0"></i>non_feature <i class="c1"></i>external</div><div class="outputs">NPZ · closed-surface OBJ · input PLY</div></div>
+          </article>
+
+          <article class="kind-section">
+            <div class="kind-visual"><img src="assets/kind-cuboid.png" alt="Near-cubic cuboid with twelve green feature edges and eight corners."></div>
+            <div class="kind-copy"><p class="kind-index">Closed solid</p><h3><code>cuboid</code></h3><p>The cuboid family contains the cube as its equal-edge-length special case. Side lengths vary independently, while all twelve exterior edges and eight exact corner vertices remain explicitly supervised.</p><div class="labels"><i class="c0"></i>non_feature <i class="c1"></i>external</div><div class="outputs">NPZ · closed-surface OBJ · input PLY</div></div>
+          </article>
+
+          <article class="kind-section kind-family-section" id="internal">
+            <div class="family-intro"><div><p class="kind-index">Mixed-dimensional medial geometry</p><h3><code>internal</code></h3></div><div><p>Internal seams occur where multiple medial sheets meet. The release includes a box complex, six controlled convex-polyhedron families, and curved multi-sheet scenes.</p><div class="labels"><i class="c2"></i>internal <i class="c4"></i>boundary</div><div class="outputs">NPZ · medial/sheet OBJ · input PLY · source polyhedron OBJ for <code>convex_medial</code></div></div></div>
+            <div class="subfamily-grid internal-grid">
+              <figure><img src="assets/internal-box-medial.png" alt="Box medial complex."><figcaption><code>box_medial</code><span>Planar medial sheets and their internal junctions.</span></figcaption></figure>
+              <figure><img src="assets/internal-convex-tetrahedron.png" alt="Tetrahedron convex medial complex."><figcaption><code>convex_medial / tetrahedron</code><span>Medial complex of a controlled tetrahedron.</span></figcaption></figure>
+              <figure><img src="assets/internal-convex-wedge.png" alt="Wedge convex medial complex."><figcaption><code>convex_medial / wedge</code><span>Asymmetric wedge source with exact internal structure.</span></figcaption></figure>
+              <figure><img src="assets/internal-convex-polygonal-prism.png" alt="Polygonal prism convex medial complex."><figcaption><code>convex_medial / polygonal_prism</code><span>Prismatic family with varied polygonal cross-sections.</span></figcaption></figure>
+              <figure><img src="assets/internal-convex-frustum.png" alt="Frustum convex medial complex."><figcaption><code>convex_medial / frustum</code><span>Tapered convex source and its medial sheets.</span></figcaption></figure>
+              <figure><img src="assets/internal-convex-perturbed-octahedron.png" alt="Perturbed octahedron medial complex."><figcaption><code>convex_medial / perturbed_octahedron</code><span>Controlled non-regular octahedral family.</span></figcaption></figure>
+              <figure><img src="assets/internal-convex-random-hull.png" alt="Random convex hull medial complex."><figcaption><code>convex_medial / random_hull</code><span>Bounded random convex hulls for broader topology.</span></figcaption></figure>
+              <figure><img src="assets/internal-curved-sheets.png" alt="Curved sheets sharing a red internal seam."><figcaption><code>curved_sheets</code><span>Three to five curved sheets sharing one analytic seam.</span></figcaption></figure>
+            </div>
+          </article>
+
+          <article class="kind-section kind-family-section" id="line">
+            <div class="family-intro"><div><p class="kind-index">One-dimensional medial geometry</p><h3><code>line</code></h3></div><div><p>Line-medial scenes cover closed loops, straight and curved tubes, helices, variable-radius canal shapes, and flat-cap variants whose medial target also contains boundary sheets.</p><div class="labels"><i class="c3"></i>line <i class="c4"></i>boundary on flat-cap medial sheets</div><div class="outputs">NPZ · medial OBJ · generating-shape <code>_source.obj</code> · input PLY</div></div></div>
+            <div class="subfamily-grid line-grid">
+              <figure><img src="assets/line-torus-medial.png" alt="Torus medial circle and generating torus."><figcaption><code>torus_medial</code><span>Closed circular medial curve.</span></figcaption></figure>
+              <figure><img src="assets/line-round-capped-cylinder-medial.png" alt="Straight cylinder medial segment."><figcaption><code>round_capped_cylinder_medial</code><span>Straight centerline with round ends.</span></figcaption></figure>
+              <figure><img src="assets/line-arc-tube-medial.png" alt="Circular arc tube medial curve."><figcaption><code>arc_tube_medial</code><span>Constant-radius circular arc.</span></figcaption></figure>
+              <figure><img src="assets/line-parabolic-tube-medial.png" alt="Parabolic tube medial curve."><figcaption><code>parabolic_tube_medial</code><span>Constant-radius parabolic centerline.</span></figcaption></figure>
+              <figure><img src="assets/line-helix-tube-medial.png" alt="Helical tube medial curve."><figcaption><code>helix_tube_medial</code><span>Constant-radius three-dimensional helix.</span></figcaption></figure>
+              <figure><img src="assets/line-flat-capped-cylinder-medial.png" alt="Flat-capped cylinder mixed-dimensional medial target."><figcaption><code>flat_capped_cylinder_medial</code><span>Centerline plus boundary medial sheets at flat ends.</span></figcaption></figure>
+              <figure><img src="assets/line-flat-arc-tube-medial.png" alt="Flat-ended arc tube medial target."><figcaption><code>flat_arc_tube_medial</code><span>Arc centerline with flat-end medial sheets.</span></figcaption></figure>
+              <figure><img src="assets/line-variable-arc-tube-medial.png" alt="Variable-radius arc tube medial curve."><figcaption><code>variable_arc_tube_medial</code><span>Arc centerline with radius varying along the curve.</span></figcaption></figure>
+              <figure><img src="assets/line-variable-parabolic-tube-medial.png" alt="Variable-radius parabolic tube medial curve."><figcaption><code>variable_parabolic_tube_medial</code><span>Parabolic centerline with analytic radius profile.</span></figcaption></figure>
+              <figure><img src="assets/line-variable-helix-tube-medial.png" alt="Variable-radius helical tube medial curve."><figcaption><code>variable_helix_tube_medial</code><span>Helix with radius varying along its parameter.</span></figcaption></figure>
+              <figure><img src="assets/line-variable-flat-arc-tube-medial.png" alt="Variable-radius flat-ended arc medial target."><figcaption><code>variable_flat_arc_tube_medial</code><span>Variable-radius arc with flat-end medial sheets.</span></figcaption></figure>
+              <figure><img src="assets/line-variable-flat-parabolic-tube-medial.png" alt="Variable-radius flat-ended parabolic medial target."><figcaption><code>variable_flat_parabolic_tube_medial</code><span>Parabolic variable-radius family with flat ends.</span></figcaption></figure>
+              <figure><img src="assets/line-variable-flat-helix-tube-medial.png" alt="Variable-radius flat-ended helix medial target."><figcaption><code>variable_flat_helix_tube_medial</code><span>Variable-radius helix with flat-end medial sheets.</span></figcaption></figure>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-shell" id="files">
+      <div class="section-heading">
+        <p class="kicker">Synchronized representations</p>
+        <h2>Each file preserves a different level of supervision.</h2>
+        <p>The release does not derive the mesh from the sampled point cloud. Point, curve, voxel, and mesh views are generated from one analytic scene description and remain in the same normalized coordinate frame.</p>
+      </div>
+
+      <div class="format-grid">
+        <article><span class="file-pill">.NPZ</span><h3>Training data + analytic truth</h3><p>Raw <code>points</code>, precomputed KNN and voxel indices, density metadata, geometry identity, and the complete analytic feature description.</p><ul><li><code>curve_coefficients</code>, <code>curve_domains</code></li><li><code>curve_kinds</code>, <code>curve_types</code>, <code>curve_roles</code></li><li><code>sharp_vertices</code>, types and roles</li><li><code>parameters_json</code> for regeneration</li></ul></article>
+        <article><span class="file-pill">.OBJ</span><h3>Reconstruction supervision</h3><p>An analytic surface or medial mesh sampled at resolution 64. Vertex RGB stores the known five-class label, allowing feature-aware reconstruction supervision and direct visual inspection.</p><ul><li>No point-cloud surface reconstruction step</li><li>Feature-aligned triangulation for graph surfaces</li><li>Polyline records for one-dimensional medial loci</li></ul></article>
+        <article><span class="file-pill">.PLY</span><h3>Training-input preview</h3><p>The unaugmented point set after the same feature-priority merge used by the loader. It preserves ordinary surface observations and adds analytic curve/special points without modifying NPZ <code>points</code>.</p><ul><li>XYZ + fixed five-class RGB</li><li>Useful for checking density and feature insertion</li><li>Not a replacement for canonical NPZ</li></ul></article>
+        <article><span class="file-pill">.JSON</span><h3>Release manifest</h3><p>Dataset identity, schema and class names, split membership, geometry IDs, density variants, and paths to every generated artifact.</p><ul><li>Stable train / validation / test identities</li><li>Self-describing release metadata</li><li>Auditable file references</li></ul></article>
+      </div>
+
+      <div class="dual-obj">
+        <div><p class="mini-label">Medial data</p><h3>Why some samples contain two OBJ files</h3></div>
+        <div class="dual-flow"><div><code>line_00000_d01.obj</code><strong>Target medial geometry</strong><p>The orange centerline, or a mixed-dimensional medial complex for flat-cap sources.</p></div><span>+</span><div><code>line_00000_d01_source.obj</code><strong>Generating shape</strong><p>The torus, tube, or variable-radius solid whose medial structure is supervised.</p></div></div>
+        <p class="dual-foot">For <code>internal/convex_medial</code>, an analogous <code>_polyhedron.obj</code> stores the generating convex polyhedron. Sources without a separate generating solid export only the primary OBJ.</p>
+      </div>
+    </section>
+
+    <section class="section generation-section" id="generation">
+      <div class="section-shell">
+        <div class="section-heading inverse">
+          <p class="kicker">Reproducible generation</p>
+          <h2>One configuration controls geometry count, parameter sampling, density, and exports.</h2>
+          <p>The generator will be released with the dataset. A fixed seed and manifest make the default v1 release reproducible, while per-kind counts and analytic parameter ranges remain configurable.</p>
+        </div>
+
+        <ol class="pipeline">
+          <li><b>1</b><strong>Allocate kinds</strong><span>Read per-split geometry counts and source-family proportions.</span></li>
+          <li><b>2</b><strong>Sample parameters</strong><span>Use stratified or bounded random sampling for shape-specific parameters.</span></li>
+          <li><b>3</b><strong>Construct analytic truth</strong><span>Create surfaces, curve equations, domains, semantic roles, and special vertices.</span></li>
+          <li><b>4</b><strong>Sample three densities</strong><span>Generate 0.5×, 1×, and 2× point clouds from the same geometry identity.</span></li>
+          <li><b>5</b><strong>Export and index</strong><span>Write NPZ, colored OBJ/PLY, auxiliary source OBJ, and the manifest.</span></li>
+        </ol>
+
+        <div class="default-recipe">
+          <div class="recipe-summary">
+            <p class="mini-label">Default v1 recipe</p>
+            <dl><div><dt>12345</dt><dd>random seed</dd></div><div><dt>2,400 / 240 / 240</dt><dd>train / val / test geometries</dd></div><div><dt>0.5× · 1× · 2×</dt><dd>density multipliers</dd></div><div><dt>524,288</dt><dd>reference cuboid points at 1×</dd></div><div><dt>128</dt><dd>voxel resolution</dd></div><div><dt>8</dt><dd>offline point KNN</dd></div></dl>
+          </div>
+          <div class="config-card">
+            <div class="code-head"><span>prepare.yaml · abbreviated</span><button type="button" data-copy-config>Copy</button></div>
+            <pre><code id="config-code">seed: 12345
+num_points: 524288
+nerve_input: {resolution: 128, knn: 8}
+sampling:
+  mode: surface_density
+  density_multipliers: [0.5, 1.0, 2.0]
+  area_resolution: 128
+  normalization_resolution: 129
+  line_resolution: 128
+  line_points_per_voxel: 20
+mesh_resolution: 64
+export_obj: true
+export_ply: true
+
+internal_sources:
+  box_medial: 0.25
+  convex_medial: 0.20
+  curved_sheets: 0.55
+
+scenes_per_type:
+  train:
+    smooth: 300
+    crease: 100
+    cusps: 300
+    saddle: 100
+    corner: 100
+    cylinder: 100
+    cone: 100
+    cuboid: 100
+    internal: 600
+    line: 600</code></pre>
+          </div>
+        </div>
+
+        <div class="parameter-section">
+          <div><p class="mini-label">Randomization examples</p><h3>Parameters are sampled within documented ranges—not perturbed after export.</h3><p>Every chosen value is saved in <code>parameters_json</code>. Stratified sampling is used for the seven sharp-shape families; source-specific random sampling is used for internal and line-medial families.</p></div>
+          <div class="parameter-table-wrap">
+            <table>
+              <thead><tr><th>Family</th><th>Main random parameters in v1</th><th>Range / rule</th></tr></thead>
+              <tbody>
+                <tr><th>smooth</th><td>half-width; x/y curvature</td><td>width 0.42–0.60; curvature −0.8–0.8; 25% planar</td></tr>
+                <tr><th>crease</th><td>direction θ; shape scale</td><td>θ 0–π; scale 0.2–5.0; stratified over 2D bins</td></tr>
+                <tr><th>cusps / corner</th><td>shape scale</td><td>0.2–5.0; stratified</td></tr>
+                <tr><th>saddle</th><td>shape scale</td><td>0.01–3.0; stratified</td></tr>
+                <tr><th>cylinder</th><td>radius; height</td><td>radius 0.20–0.95; height 0.40–1.80</td></tr>
+                <tr><th>cone</th><td>radius; height</td><td>radius 0.25–0.95; height 0.40–1.80</td></tr>
+                <tr><th>cuboid</th><td>length; width; height</td><td>each 0.40–1.80; independently stratified</td></tr>
+                <tr><th>curved_sheets</th><td>sheet count, width, bend, seam curvature</td><td>3–5 sheets; width 0.42–0.60; bend −0.3–0.3; seam bend −0.5–0.5</td></tr>
+                <tr><th>torus_medial</th><td>major radius; tube radius</td><td>major 0.45–0.68; tube 0.07–min(0.14, 0.24R)</td></tr>
+                <tr><th>helix_tube_medial</th><td>radius; turns; pitch; tube radius</td><td>0.28–0.42; 0.75–1.30; 0.10–0.16; 0.045–0.075</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="formula-example">
+          <div><p class="mini-label">Concrete example · curved_sheets</p><h3>One random scene, from parameters to equations</h3><p>The generator draws a half-length <code>ℓ∈[0.50,0.68]</code>, width <code>w∈[0.42,0.60]</code>, three to five sheet directions, per-sheet bends, and a shared-curve bend. It then creates every sheet analytically:</p></div>
+          <div class="formula"><code>q(u) = (b<sub>q</sub>u², 0, u)</code><code>S<sub>j</sub>(u,v) = q(u) + v d<sub>j</sub> + v² b<sub>j</sub> n<sub>j</sub></code><p><code>u ∈ [−ℓ,ℓ]</code>, <code>v ∈ [0,w]</code>. All sheets share <code>q(u)</code>, so it is an exact internal seam rather than a line estimated from sampled points.</p></div>
+        </div>
+
+        <div class="counts-card">
+          <div><p class="mini-label">Changing dataset size</p><h3>Counts are configured per kind and per split.</h3><p>Changing one number changes the number of unique geometries for that split. The three density variants are created automatically and remain attached to the same <code>geometry_id</code>.</p></div>
+          <pre><code>scenes_per_type:
+  train:
+    crease: 100    # 100 geometries
+    internal: 600  # 600 geometries
+    line: 600      # 13 sources are cycled
+  val:
+    crease: 10
+    internal: 60
+    line: 60</code></pre>
+          <p class="counts-result"><strong>Example:</strong> <code>crease: 100</code> produces 100 unique train geometries × 3 density multipliers = <strong>300 train NPZ samples</strong>, plus their OBJ and PLY exports.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-shell" id="release">
+      <div class="release-grid">
+        <div class="section-heading compact">
+          <p class="kicker">Release plan</p>
+          <h2>Data, generator, and audit trail will be released together.</h2>
+          <p>The publication package is planned to include generation code, configuration files, label normalization and export code, split manifest, checksums, and examples for inspecting or regenerating individual scenes.</p>
+        </div>
+        <ul class="release-list">
+          <li><span>✓</span><div><strong>8,640 samples generated</strong><small>7,200 train · 720 validation · 720 test</small></div></li>
+          <li><span>✓</span><div><strong>All manifest references resolved</strong><small>NPZ, OBJ, auxiliary OBJ, and PLY paths audited</small></div></li>
+          <li><span>✓</span><div><strong>No zero-byte release files</strong><small>Completed dataset-wide integrity check</small></div></li>
+          <li><span>→</span><div><strong>Public release metadata pending</strong><small>Authors, license, URL, checksums, and paper identifier</small></div></li>
+        </ul>
+      </div>
+
+      <div class="citation-card">
+        <div><p class="mini-label">Citation placeholder</p><p>Replace this block when the paper and public release record are finalized.</p></div>
+        <pre><code id="citation-code">@dataset{voxfeat5_2027,
+  title  = {VoxFeat-5: A Synthetic Dataset for
+            Five-Class 3D Surface Feature Learning},
+  author = {To be finalized},
+  year   = {2027},
+  note   = {Release candidate v1}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="section-shell"><div><a class="brand footer-brand" href="#overview"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>VoxFeat-5</span></a><p>A synthetic dataset for five-class 3D surface feature learning.</p></div><div><span>Release candidate v1</span><span>128³ voxel grid</span><span>Private review document</span></div></div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
